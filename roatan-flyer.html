@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roatan Island Arrival Adventure</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ocean:   #0B6E8A;
+    --lagoon:  #1AAFCA;
+    --sand:    #F5E9C8;
+    --palm:    #2D6A2F;
+    --sunset:  #E07B39;
+    --white:   #FFFFFF;
+    --ink:     #1A1A1A;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #e8f4f8;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+
+  .flyer {
+    width: 860px;
+    background: var(--white);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.18);
+  }
+
+  /* ── HERO BAND ── */
+  .hero {
+    background: var(--ocean);
+    padding: 36px 48px 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #0B6E8A 0%, #0a4d6e 60%, #1AAFCA 100%);
+    opacity: .85;
+  }
+  .hero-wave {
+    position: absolute;
+    bottom: -2px; left: 0; right: 0;
+    height: 48px;
+    background: var(--white);
+    clip-path: ellipse(55% 100% at 50% 100%);
+  }
+  .hero-inner { position: relative; z-index: 1; }
+  .hero-eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--lagoon);
+    margin-bottom: 8px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.05;
+    margin-bottom: 14px;
+  }
+  .hero h1 span { color: #7FD9EC; }
+  .hero-sub {
+    font-size: 14px;
+    color: rgba(255,255,255,0.85);
+    max-width: 520px;
+    line-height: 1.6;
+  }
+  .badge-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+  }
+  .badge {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 20px;
+    padding: 5px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .badge .dot { width: 7px; height: 7px; border-radius: 50%; background: #7FD9EC; }
+
+  /* ── HOW IT WORKS ── */
+  .how {
+    background: var(--sand);
+    padding: 36px 48px 32px;
+    display: flex;
+    gap: 32px;
+    align-items: flex-start;
+  }
+  .how-label {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--ocean);
+    min-width: 130px;
+    padding-top: 4px;
+  }
+  .how-steps {
+    display: flex;
+    gap: 0;
+    flex: 1;
+  }
+  .how-step {
+    flex: 1;
+    position: relative;
+    padding-right: 24px;
+  }
+  .how-step:not(:last-child)::after {
+    content: '→';
+    position: absolute;
+    right: 4px;
+    top: 10px;
+    color: var(--sunset);
+    font-size: 18px;
+    font-weight: 700;
+  }
+  .step-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 900;
+    color: var(--sunset);
+    line-height: 1;
+  }
+  .step-text {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-top: 4px;
+    line-height: 1.4;
+  }
+
+  /* ── TOUR MENU ── */
+  .tours-header {
+    padding: 32px 48px 0;
+  }
+  .tours-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .tours-header h2 span { color: var(--ocean); }
+
+  .tours-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    padding: 20px 48px 36px;
+  }
+  .tour-card {
+    border-radius: 14px;
+    overflow: hidden;
+    border: 2px solid transparent;
+    transition: border-color .2s, transform .2s;
+    background: #f9f9f9;
+  }
+  .tour-card:hover { border-color: var(--lagoon); transform: translateY(-3px); }
+
+  .tour-img {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+    display: block;
+  }
+  /* CSS-only illustration placeholders */
+  .tour-img-placeholder {
+    width: 100%;
+    height: 140px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+  }
+  .opt1-bg { background: linear-gradient(160deg, #1AAFCA, #0B6E8A); }
+  .opt2-bg { background: linear-gradient(160deg, #2D6A2F, #1a4a1c); }
+  .opt3-bg { background: linear-gradient(160deg, #E07B39, #c05a1f); }
+
+  .tour-body { padding: 14px 16px 16px; }
+  .tour-tag {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--white);
+    border-radius: 4px;
+    padding: 2px 8px;
+    display: inline-block;
+    margin-bottom: 8px;
+  }
+  .t1 { background: var(--ocean); }
+  .t2 { background: var(--palm); }
+  .t3 { background: var(--sunset); }
+
+  .tour-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.3;
+    margin-bottom: 8px;
+  }
+  .tour-features { list-style: none; }
+  .tour-features li {
+    font-size: 11.5px;
+    color: #444;
+    padding: 3px 0;
+    padding-left: 14px;
+    position: relative;
+    line-height: 1.4;
+  }
+  .tour-features li::before {
+    content: '✦';
+    position: absolute;
+    left: 0;
+    font-size: 8px;
+    top: 5px;
+    color: var(--lagoon);
+  }
+  .t2-feat li::before { color: var(--palm); }
+  .t3-feat li::before { color: var(--sunset); }
+
+  /* ── PRICING FOOTER ── */
+  .pricing {
+    background: var(--ocean);
+    padding: 28px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .price-left h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 900;
+    color: var(--white);
+  }
+  .price-left h3 span {
+    font-size: 14px;
+    font-weight: 400;
+    font-family: 'DM Sans', sans-serif;
+    color: rgba(255,255,255,0.7);
+    display: block;
+    margin-top: 2px;
+  }
+  .price-includes {
+    font-size: 11px;
+    color: rgba(255,255,255,0.75);
+    margin-top: 6px;
+    line-height: 1.6;
+    max-width: 340px;
+  }
+  a.cta-btn { text-decoration: none; }
+  .cta-btn {
+    background: var(--sunset);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    border: none;
+    border-radius: 50px;
+    padding: 14px 32px;
+    cursor: pointer;
+    white-space: nowrap;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+    flex-shrink: 0;
+  }
+
+  .tagline {
+    text-align: center;
+    padding: 14px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--ocean);
+    background: var(--sand);
+  }
+</style>
+</head>
+<body>
+<div class="flyer">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-inner">
+      <p class="hero-eyebrow">Cruise Ship Guests · Roatan, Honduras</p>
+      <h1>Roatan Island<br><span>Arrival Adventure</span></h1>
+      <p class="hero-sub">Skip the crowded shuttles. Your private large-group guide awaits the moment you dock — exclusive, curated, and entirely yours.</p>
+      <div class="badge-row">
+        <div class="badge"><span class="dot"></span> Up to 15 Guests</div>
+        <div class="badge"><span class="dot"></span> 4.5-Hour Experience</div>
+        <div class="badge"><span class="dot"></span> Wheelchair-Friendly</div>
+        <div class="badge"><span class="dot"></span> All Transport Included</div>
+      </div>
+    </div>
+    <div class="hero-wave"></div>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <div class="how">
+    <div class="how-label">How It<br>Works</div>
+    <div class="how-steps">
+      <div class="how-step">
+        <div class="step-num">01</div>
+        <div class="step-text">Book &amp; confirm your cruise ship name</div>
+      </div>
+      <div class="how-step">
+        <div class="step-num">02</div>
+        <div class="step-text">We greet your group dockside with a sign</div>
+      </div>
+      <div class="how-step">
+        <div class="step-num">03</div>
+        <div class="step-text">Board your private 15-passenger van</div>
+      </div>
+      <div class="how-step" style="padding-right:0">
+        <div class="step-num">04</div>
+        <div class="step-text">Choose your tour &amp; enjoy paradise</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOUR MENU -->
+  <div class="tours-header">
+    <h2>Choose Your <span>Tour</span></h2>
+  </div>
+  <div class="tours-grid">
+
+    <!-- Option 1 -->
+    <div class="tour-card">
+      <div class="tour-img-placeholder opt1-bg">🏖️</div>
+      <div class="tour-body">
+        <span class="tour-tag t1">Option 1 · Best for Large Groups</span>
+        <div class="tour-title">Coastal Explorer &amp; Local Taste</div>
+        <ul class="tour-features">
+          <li>Stunning panoramic lookout points</li>
+          <li>Authentic local snack tasting</li>
+          <li>Beach stop with swimming</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Option 2 -->
+    <div class="tour-card">
+      <div class="tour-img-placeholder opt2-bg">🌿</div>
+      <div class="tour-body">
+        <span class="tour-tag t2">Option 2 · Customizable</span>
+        <div class="tour-title">Mangrove Tunnel Expedition &amp; Wildlife</div>
+        <ul class="tour-features t2-feat">
+          <li>Serene boat ride through mangrove tunnels</li>
+          <li>Monkey &amp; iguana viewing</li>
+          <li>Elevated nature trail walk</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Option 3 -->
+    <div class="tour-card">
+      <div class="tour-img-placeholder opt3-bg">🌅</div>
+      <div class="tour-body">
+        <span class="tour-tag t3">Option 3 · Cabana Available</span>
+        <div class="tour-title">Ultimate Relaxation &amp; Sunset</div>
+        <ul class="tour-features t3-feat">
+          <li>Reserved beachfront cabana</li>
+          <li>Extended swim time</li>
+          <li>Final sunset viewing on the horizon</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- PRICING -->
+  <div class="pricing">
+    <div class="price-left">
+      <h3>$750 USD <span>entire group · max 15 people</span></h3>
+      <p class="price-includes">Includes: all transport, expert guide, luggage safety, snacks (per selected option), and non-alcoholic drinks. Pricing may vary by group size, season, and menu choice.</p>
+    </div>
+    <a href="mailto:renilsolorzano@gmail.com?subject=Roatan%20Tour%20Booking%20Inquiry" class="cta-btn">Contact &amp; Book Now</a>
+  </div>
+
+  <div class="tagline">Your Roatan Adventure Starts With Us</div>
+
+</div>
+</body>
+</html>
